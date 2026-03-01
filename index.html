@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>黄金时代</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@200;300;400;600;900&family=Noto+Sans+SC:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              serif: ['"Noto Serif SC"', 'serif'],
+              sans: ['"Noto Sans SC"', 'sans-serif'],
+              display: ['"Playfair Display"', 'serif'],
+              calligraphy: ['"Ma Shan Zheng"', 'cursive'],
+            },
+            colors: {
+              paper: '#fdfbf7',
+              ink: '#1a1a1a',
+              gold: '#c5a059',
+            },
+            animation: {
+              'fade-in': 'fadeIn 1.5s ease-out forwards',
+              'slide-up': 'slideUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+              'slide-up-delayed': 'slideUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards',
+              'float': 'float 12s ease-in-out infinite',
+              'float-fast': 'float 8s ease-in-out infinite',
+              'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'gradient-x': 'gradient-x 15s ease infinite',
+              
+              // New Silky Animations
+              'page-settle-next': 'silkyTurnNext 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards',
+              'page-settle-prev': 'silkyTurnPrev 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) forwards',
+              'content-reveal': 'contentReveal 1.4s cubic-bezier(0.2, 1, 0.2, 1) forwards',
+              'sheen-soft': 'sheenFlowSoft 1.8s ease-out forwards',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              slideUp: {
+                '0%': { opacity: '0', transform: 'translateY(40px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-15px)' },
+              },
+              'gradient-x': {
+                '0%, 100%': {
+                    'background-size':'200% 200%',
+                    'background-position': 'left center'
+                },
+                '50%': {
+                    'background-size':'200% 200%',
+                    'background-position': 'right center'
+                },
+              },
+              
+              // Silky Turn Next: Simulates a page settling down from the right with blur and scale
+              silkyTurnNext: {
+                '0%': { 
+                  opacity: '0',
+                  transformOrigin: 'left center',
+                  transform: 'perspective(2000px) rotateY(-6deg) translateX(60px) scale(0.96)',
+                  filter: 'blur(6px) brightness(1.05)'
+                },
+                '100%': { 
+                  opacity: '1',
+                  transformOrigin: 'left center',
+                  transform: 'perspective(2000px) rotateY(0deg) translateX(0) scale(1)',
+                  filter: 'blur(0px) brightness(1)'
+                },
+              },
+
+              // Silky Turn Prev: Simulates a page settling down from the left
+              silkyTurnPrev: {
+                '0%': { 
+                  opacity: '0',
+                  transformOrigin: 'right center',
+                  transform: 'perspective(2000px) rotateY(6deg) translateX(-60px) scale(0.96)',
+                  filter: 'blur(6px) brightness(1.05)'
+                },
+                '100%': { 
+                  opacity: '1',
+                  transformOrigin: 'right center',
+                  transform: 'perspective(2000px) rotateY(0deg) translateX(0) scale(1)',
+                  filter: 'blur(0px) brightness(1)'
+                },
+              },
+
+              // Text reveals slowly after the page settles (Parallax)
+              contentReveal: {
+                '0%': { opacity: '0', transform: 'translateY(15px)' },
+                '25%': { opacity: '0', transform: 'translateY(15px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' }
+              },
+
+              // Very subtle light sweep
+              sheenFlowSoft: {
+                '0%': { opacity: '0', transform: 'translateX(-100%) skewX(-20deg)' },
+                '30%': { opacity: '0.06' },
+                '100%': { opacity: '0', transform: 'translateX(100%) skewX(-20deg)' }
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow: hidden;
+        background-color: #fdfbf7;
+      }
+
+      /* High Quality Paper Texture - Smoother Grain */
+      .paper-texture {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        mix-blend-mode: multiply;
+      }
+      
+      /* Hide Scrollbar */
+      ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div class="paper-texture"></div>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
